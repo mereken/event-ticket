@@ -1,0 +1,35 @@
+# Локальный запуск: docker compose up --build   →   http://localhost:8080
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: eventtix
+      POSTGRES_USER: eventtix
+      POSTGRES_PASSWORD: eventtix
+      TZ: Asia/Almaty
+    ports:
+      - "5433:5432"          # для psql/DBeaver с вашего компьютера
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eventtix -d eventtix"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      DATABASE_URL: postgres://eventtix:eventtix@db:5432/eventtix
+      APP_DEBUG: "1"
+      AUTO_MIGRATE: "0"      # схему и данные уже загрузил контейнер db
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

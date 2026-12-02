@@ -1,0 +1,8 @@
+.env
+.DS_Store
+*.log
+public/uploads/*
+!public/uploads/.gitkeep
+!public/uploads/.htaccess
+vendor/
+node_modules/

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" font-family="Arial, Helvetica, sans-serif">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b91c1c"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs>
+<rect width="400" height="560" fill="url(#g)"/>
+<circle cx="340" cy="90" r="120" fill="#fff" fill-opacity=".10"/>
+<circle cx="60" cy="520" r="150" fill="#fff" fill-opacity=".10"/>
+<rect x="30" y="34" rx="14" width="99" height="34" fill="#fff" fill-opacity=".22"/>
+<text x="46" y="57" font-size="18" font-weight="700" fill="#fff">Театр</text>
+<text x="30" y="330" font-size="38" font-weight="700" fill="#fff">Театр</text>
+</svg>

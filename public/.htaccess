@@ -1,0 +1,9 @@
+Options -Indexes
+DirectoryIndex index.php
+ErrorDocument 404 /404.php
+ErrorDocument 403 /403.php
+
+# служебные файлы не отдаём
+<FilesMatch "\.(sql|md|env|log|ini|sh|bak)$">
+    Require all denied
+</FilesMatch>

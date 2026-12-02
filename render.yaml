@@ -1,0 +1,16 @@
+# Render Blueprint: PHP-приложение в Docker. База данных — внешняя (Neon/Supabase), строка подключения задаётся в панели Render.
+services:
+  - type: web
+    name: eventtix
+    runtime: docker
+    plan: free
+    healthCheckPath: /about.php
+    envVars:
+      - key: DATABASE_URL
+        sync: false            # вставить строку подключения из Neon/Supabase
+      - key: AUTO_MIGRATE
+        value: "1"             # при первом запуске создаст таблицы и загрузит тестовые данные
+      - key: APP_DEBUG
+        value: "0"
+      - key: DEMO_SHOW_RESET_LINK
+        value: "1"
