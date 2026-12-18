@@ -8,8 +8,7 @@ services:
       POSTGRES_PASSWORD: eventtix
       TZ: Asia/Almaty
     ports:
-      - "5433:5432"          # для psql/DBeaver с вашего компьютера
-    volumes:
+      - "5433:5432"          
       - pgdata:/var/lib/postgresql/data
       - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
       - ./database/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro

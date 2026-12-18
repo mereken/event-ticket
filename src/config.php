@@ -1,7 +1,6 @@
 <?php
 declare(strict_types=1);
 
-/** Читает переменную окружения; при локальной разработке подхватывает файл .env из корня проекта. */
 function env(string $key, ?string $default = null): ?string
 {
     static $dotenv = null;

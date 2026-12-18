@@ -46,11 +46,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $types = ticket_types_for($eventId);
-$layoutType = normalize_layout_type($ev['venue_layout_type'] ?? (($ev['seat_rows'] !== null) ? 'hall' : 'none'));$seated = $layoutType !== 'none' &&$ev['seat_rows'] !== null;
+$layoutType = normalize_layout_type($ev['venue_layout_type'] ?? 'none');
+$seated = $ev['seat_rows'] !== null;   // то же условие, что в create_booking()
+if ($seated && $layoutType === 'none') { $layoutType = 'hall'; }
 $typeById = [];
-foreach ($types as$t) { $typeById[(int)$t['id']] = $t; }$rows = [];
+foreach ($types as $t) { $typeById[(int)$t['id']] = $t; }
+$rows = [];
 if ($seated) {
-    foreach (event_seat_map($eventId) as $seat) {$rows[(int)$seat['row_no']][] =$seat; }
+    foreach (event_seat_map($eventId) as $seat) { $rows[(int)$seat['row_no']][] = $seat; }
 }
 $phoneDefault =$_SESSION['old']['phone'] ?? ($user['phone'] ?? '');$methodDefault = $_SESSION['old']['method'] ?? 'card';$cannotBuy = !$types || array_sum(array_map(fn($t) => (int)$t['available'],$types)) <= 0;
 $soldTotal = array_sum(array_map(fn($t) => (int)$t['sold'],$types));

@@ -1,9 +1,7 @@
-/* Покупка билетов: выбор мест на схеме зала или количества по типам, расчёт суммы, автообновление занятости. */
 (function () {
     'use strict';
     const { $, $$, money, getJSON, toast } = window.EventTix;
 
-    /** Расстановка мест строго по кругу вокруг каждого круглого стола */
     function layoutRoundTables() {
         const rings = $$('.lounge-table-ring');
         if (!rings.length) { return; }
@@ -40,7 +38,6 @@
         const seatMode = box.dataset.mode === 'seats';
         const lines = $('#summary-lines'), totalEl = $('#total'), err = $('#err-tickets'), status = $('#avail-status');
 
-        /** Отрисовка состава заказа справа: items = [{text, sum, sub}] */
         function renderSummary(items, total) {
             lines.textContent = '';
             if (!items.length) {

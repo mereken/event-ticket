@@ -1,5 +1,3 @@
--- EventTix / Билетон — схема PostgreSQL 14+
--- Применение: psql "$DATABASE_URL" -f database/schema.sql   (или php database/migrate.php)
 SET client_encoding = 'UTF8';
 
 DROP TABLE IF EXISTS password_resets, favorites, reviews, payments, booking_items, event_seats, bookings,
@@ -26,7 +24,7 @@ CREATE TABLE categories (
     id   SMALLSERIAL PRIMARY KEY,
     slug VARCHAR(30) NOT NULL UNIQUE,
     name VARCHAR(50) NOT NULL UNIQUE,
-    has_seating BOOLEAN NOT NULL DEFAULT FALSE      -- в категории бывают нумерованные места (концерты, театр, спорт)
+    has_seating BOOLEAN NOT NULL DEFAULT FALSE      
 );
 
 CREATE TABLE venues (
@@ -79,8 +77,7 @@ CREATE TABLE ticket_types (
     quantity INTEGER       NOT NULL CHECK (quantity >= 0),
     sold     INTEGER       NOT NULL DEFAULT 0 CHECK (sold >= 0),
     UNIQUE (event_id, name),
-    CHECK (sold <= quantity)                    -- защита от перепродажи на уровне БД
-);
+    CHECK (sold <= quantity)                    
 
 CREATE TABLE bookings (
     id           SERIAL PRIMARY KEY,
@@ -97,7 +94,6 @@ CREATE TABLE bookings (
 CREATE INDEX bookings_user_idx  ON bookings (user_id);
 CREATE INDEX bookings_event_idx ON bookings (event_id);
 
--- Места в зале. Место продано, если booking_id не NULL; при отмене заказа место освобождается.
 CREATE TABLE event_seats (
     id             SERIAL PRIMARY KEY,
     event_id       INTEGER  NOT NULL REFERENCES events(id) ON DELETE CASCADE,

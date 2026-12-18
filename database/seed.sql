@@ -1,6 +1,3 @@
--- Тестовые данные EventTix. Файл сгенерирован database/tools/generate_seed.py
--- Все даты событий заданы относительно CURRENT_DATE, поэтому данные не «протухают».
--- Для повторного обновления дат без потери заказов: php database/refresh_dates.php
 SET client_encoding = 'UTF8';
 SET TIME ZONE 'Asia/Almaty';
 
@@ -622,7 +619,6 @@ INSERT INTO favorites (user_id, event_id) VALUES
   (10, 1),
   (10, 27);
 
--- проданные билеты считаются по подтверждённым заказам (единый источник правды)
 UPDATE ticket_types tt SET sold = COALESCE((
     SELECT SUM(bi.quantity) FROM booking_items bi
     JOIN bookings b ON b.id = bi.booking_id AND b.status = 'confirmed'
